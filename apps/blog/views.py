@@ -248,7 +248,7 @@ def home(request):  # 主页
 
 def detail(request, id):
     try:
-        post = Article.objects.get(id=str(id))
+        post = Article.objects.get(id=str(id), status='p')
         post.viewed()  # 更新浏览次数
         tags = post.tags.all()
         next_post = post.next_article()  # 上一篇文章对象
